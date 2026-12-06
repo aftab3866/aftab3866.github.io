@@ -70,7 +70,7 @@ My research publications cover bioinformatics, multi-omics integration, systems 
 | Metric | Achievement |
 |---|---:|
 | Journal Articles | 42+ |
-| Citations | 775+ |
+| Citations | 790+ |
 | h-index | 15 |
 | i10-index | 22 |
 | Years in Bioinformatics | 7+ |
