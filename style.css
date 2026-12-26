@@ -374,3 +374,15 @@ footer {
   margin-top: 0 !important;
   padding-top: 1rem !important;
 }
+
+/* Rotating word GIF in footer */
+.rotation-gif {
+  margin: 3px auto 3px;
+  text-align: center;
+}
+
+.rotation-gif img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
