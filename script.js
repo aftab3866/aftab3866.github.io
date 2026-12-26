@@ -64,7 +64,10 @@ skills: [
    
   /* tags drive the filter buttons */
   pubs: [
-    { year: 2026, authors: "Aftab Alam, Siddiqui MF, Kali S, Labania L, Attoub S, Fernandez-Cabezudo MJ, Al-Ramadi BK",
+     { year: 2026, authors: "Idriss I, Ahmed M, Al-Sbiei, Ashraf A, Aftab Alam, Abubacker A, Bashir GH, Mohamed YA, Labania L, Kishore U, Al-Marzooq F, Fernandez-Cabezudo MZ, Al-Ramadi BK",
+      title: "Gut Microbiota-Dependent Immune Remodeling Mediates the Therapeutic Antitumor Activity of Oral Manuka Honey in Experimental Colorectal Cancer",
+      journal: "Frontiers in Immunology", doi: "10.3389/fimmu.2026.1950345", tags: ["immunology", "cancer", "microbiome"] },
+     { year: 2026, authors: "Aftab Alam, Siddiqui MF, Kali S, Labania L, Attoub S, Fernandez-Cabezudo MJ, Al-Ramadi BK",
       title: "Network Analysis and Machine Learning Approach Identifies HSP90-Associated Synthetic Lethal Targets and Drug Responses in Breast Cancer",
       journal: "npj Precision Oncology", doi: "10.1038/s41698-026-01738-x", tags: ["ai-ml", "cancer", "network"] },
     { year: 2026, authors: "Kali SK, Remya PG, Aftab Alam, Fernandez-Cabezudo M, Aydah M, Uday K, Al-Ramadi BK",
