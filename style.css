@@ -382,7 +382,8 @@ footer {
 }
 
 .rotation-gif img {
-  max-width: 100%;
+  max-width: 350px;
+  width: 100%;
   height: auto;
   display: inline-block;
 }
