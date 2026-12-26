@@ -31,7 +31,7 @@ main{max-width:1120px;margin:0 auto;padding:var(--hdr) 1.5rem 3rem}
 .lead{font-size:1.08rem}
 
 /* hero */
-.hero{padding:4.5rem 0 1rem;position:relative}
+.hero{padding:4.5rem 0 1rem;position:relative;margin-top:8px}
 .hero-main{display:flex;align-items:center;gap:3rem;text-align:left}
 .hero-photo{
   margin:0;
@@ -240,15 +240,15 @@ footer{text-align:center;padding:2rem 1rem 3rem;border-top:1px solid var(--borde
 
 .hero-video {
   position: absolute;
-  top: 0;
+  top: 8px;
   left: 25%;
-  width: 1600px;       /* Increase width */
-  height: 60px;      /* Reduce height */
+  width: 1600px;
+  height: 60px;
   max-width: 50vw;
   border-radius: 14px;
   border: 2px solid var(--border);
   box-shadow: var(--shadow);
-  object-fit: cover;  /* Crop length, preserve proportions */
+  object-fit: cover;
   object-position: center;
   z-index: 2;
   background: #000;
@@ -259,6 +259,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;border-top:1px solid var(--borde
     width: 350px;
     height: 120px;
     max-width: 45vw;
+    top: 8px;
   }
 }
 
@@ -423,7 +424,7 @@ footer > p {
   width:100%;
   max-width:1300px;
   margin:0 auto;
-  padding:calc(var(--hdr) + 20px) 20px 3rem;
+  padding:calc(var(--hdr) + 32px) 20px 3rem;
   align-items:start;
 }
 
@@ -438,17 +439,17 @@ footer > p {
 /* RIGHT SIDEBAR */
 .side-right{
   position:sticky;
-  top:calc(var(--hdr) + 16px);
+  top:calc(var(--hdr) + 32px);
   min-width:0;
-  max-height:calc(100vh - var(--hdr) - 32px);
+  max-height:calc(100vh - var(--hdr) - 64px);
   overflow-y:auto;
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:16px;
   padding:1rem;
   box-shadow:var(--shadow);
+  margin-top:4px;
 }
-
 .side-right h3{
   font-size:.9rem;
   margin:0 0 .8rem;
