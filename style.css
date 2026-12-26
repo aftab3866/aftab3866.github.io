@@ -31,7 +31,7 @@ main{max-width:1120px;margin:0 auto;padding:var(--hdr) 1.5rem 3rem}
 .lead{font-size:1.08rem}
 
 /* hero */
-.hero{padding:4.5rem 0 1rem;margin-top:25px;position:relative}
+.hero{padding:4.5rem 0 1rem;position:relative}
 .hero-main{display:flex;align-items:center;gap:3rem;text-align:left}
 .hero-photo{
   margin:0;
