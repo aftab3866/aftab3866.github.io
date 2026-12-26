@@ -396,3 +396,123 @@ footer > p {
   margin-top: 5px;
   margin-bottom: 5px;
 }
+
+/* for side space*/
+/* ============================================================
+   3-COLUMN LAYOUT: Left sidebar + Main + Right blog sidebar
+   ============================================================ */
+
+.layout-wrap {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 280px;
+  gap: 1.5rem;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: var(--hdr) 1.5rem 3rem;
+  align-items: start;
+}
+
+/* Main no longer needs its own top padding or max-width */
+.layout-wrap > main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Sidebar base */
+.side-rail {
+  position: sticky;
+  top: calc(var(--hdr) + 16px);
+  max-height: calc(100vh - var(--hdr) - 32px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.side-rail h3 {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin: 0 0 .6rem;
+}
+
+.side-rail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.side-rail li { margin-bottom: .15rem; }
+
+.side-rail a {
+  display: block;
+  padding: .35rem .55rem;
+  border-radius: 8px;
+  font-size: .88rem;
+  color: var(--text);
+}
+
+.side-rail a:hover {
+  background: var(--border);
+  text-decoration: none;
+}
+
+.side-rail a.active-section {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Blog cards in right sidebar */
+.blog-item {
+  padding: .6rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+.blog-item:last-child { border-bottom: none; }
+.blog-item a {
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--text);
+  display: block;
+}
+.blog-item a:hover { color: var(--primary); text-decoration: none; }
+.blog-date {
+  font-size: .72rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.blog-excerpt {
+  font-size: .8rem;
+  color: var(--muted);
+  margin: .2rem 0 0;
+}
+
+/* Responsive: stack / hide sidebars */
+@media (max-width: 1300px) {
+  .layout-wrap {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .side-right { display: none; } /* or move below main if you prefer */
+}
+
+@media (max-width: 900px) {
+  .layout-wrap {
+    grid-template-columns: 1fr;
+    padding: var(--hdr) 1rem 2rem;
+  }
+  .side-left, .side-right {
+    position: static;
+    max-height: none;
+    order: 2; /* sidebars appear after main on mobile */
+  }
+  .layout-wrap > main { order: 1; }
+}
+
+
