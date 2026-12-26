@@ -115,10 +115,10 @@ skills: [
      { status: "Forthcoming", authors: "Aftab Alam & Al-Ramadi BK (Editors)",
        title: "Systems Immunology: Integrative Approaches to Immune Mechanisms, Networks, and Disease",
       journal: "Springer Nature (2027) — forthcoming book" },
-    { status: "In preparation", authors: "Chkier D†, Alam A†, Al-Sbiei A, Mohamed YA, Fernandez-Cabezudo MJ, Liu W, Al-Ramadi BK",
+    { status: "In preparation", authors: "Chkier D†, Aftab Alam†, Al-Sbiei A, Mohamed YA, Fernandez-Cabezudo MJ, Liu W, Al-Ramadi BK",
       title: "MyD88 regulates the threshold of antigen receptor signaling in B lymphocytes",
       journal: "(2026) — manuscript in preparation" },
-    { status: "In preparation", authors: "Alam A†, Kali SK†, Al-Ramadi BK",
+    { status: "In preparation", authors: "Aftab Alam†, Kali SK†, Al-Ramadi BK",
       title: "Multi-Omics Profiling Identifies and Validates Prognostic Biomarkers and Therapeutically Relevant Cellular States in Pancreatic Ductal Adenocarcinoma",
       journal: "(2027) — manuscript in preparation" }
   ]
