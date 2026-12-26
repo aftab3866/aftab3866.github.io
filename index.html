@@ -1,1164 +1,332 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Dr. Aftab Alam | Bioinformatician & Postdoctoral Researcher</title>
-
 <meta name="description" content="Academic portfolio of Dr. Aftab Alam, Postdoctoral Researcher at UAEU: multi-omics integration, systems biology and precision medicine.">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
-
 <style>
-
 /* GOOGLE MAP */
-.map-wrap {
-  margin-top: 1.5rem;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(128,128,128,.25);
-  box-shadow: 0 6px 20px rgba(0,0,0,.12);
-}
-
-.map-wrap iframe {
-  display: block;
-  width: 100%;
-  height: 230px;
-  border: 0;
-}
-
-.map-link {
-  display: inline-block;
-  margin-top: .6rem;
-  font-size: .9rem;
-}
-
+.map-wrap{margin-top:1.5rem;border-radius:14px;overflow:hidden;border:1px solid rgba(128,128,128,.25);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.map-wrap iframe{display:block;width:100%;height:230px;border:0}
+.map-link{display:inline-block;margin-top:.6rem;font-size:.9rem}
 /* WHATSAPP BUTTON */
-#whatsapp-btn {
-  position: fixed;
-  right: 24px;
-  bottom: 92px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #25D366;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  text-decoration: none;
-  box-shadow: 0 6px 16px rgba(0,0,0,.3);
-  z-index: 999;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-#whatsapp-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 22px rgba(0,0,0,.38);
-}
-
-#whatsapp-btn .wa-tip {
-  position: absolute;
-  right: 66px;
-  background: #111;
-  color: #fff;
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-
-#whatsapp-btn:hover .wa-tip {
-  opacity: 1;
-}
-
+#whatsapp-btn{position:fixed;right:24px;bottom:92px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:999;transition:transform .2s ease,box-shadow .2s ease}
+#whatsapp-btn:hover{transform:scale(1.08);box-shadow:0 8px 22px rgba(0,0,0,.38)}
+#whatsapp-btn .wa-tip{position:absolute;right:66px;background:#111;color:#fff;padding:5px 10px;border-radius:6px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s ease}
+#whatsapp-btn:hover .wa-tip{opacity:1}
 /* VISITOR COUNTER */
-.visitor-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  margin-top: .5rem;
-  padding: .35rem .9rem;
-  border-radius: 999px;
-  border: 1px solid rgba(128,128,128,.35);
-  font-size: .9rem;
-}
-
-.visitor-counter strong {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .5px;
-}
-
-/* =====================================
-   THREE-COLUMN WEBSITE LAYOUT
-===================================== */
-
-.layout-wrap {
-  display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 230px;
-  gap: 22px;
-  max-width: 1700px;
-  margin: 0 auto;
-  padding: 20px;
-  align-items: start;
-}
-
-/* MAIN CONTENT */
-
-.layout-wrap > main {
-  min-width: 0;
-  width: 100%;
-}
-
-/* LEFT AND RIGHT SIDEBARS */
-
-.side-rail {
-  position: sticky;
-  top: 90px;
-  max-height: calc(100vh - 110px);
-  overflow-y: auto;
-  padding: 18px;
-  border: 1px solid rgba(128,128,128,.25);
-  border-radius: 14px;
-  background: var(--card-bg, rgba(128,128,128,.06));
-}
-
-.side-rail h3 {
-  font-size: 1rem;
-  margin: 0 0 15px;
-}
-
-.side-rail ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.side-rail li {
-  margin-bottom: 12px;
-}
-
-.side-rail a {
-  color: inherit;
-  text-decoration: none;
-  font-size: .86rem;
-  transition: color .2s ease;
-}
-
-.side-rail a:hover {
-  color: var(--accent, #3498db);
-}
-
+.visitor-counter{display:inline-flex;align-items:center;gap:.5rem;margin-top:.5rem;padding:.35rem .9rem;border-radius:999px;border:1px solid rgba(128,128,128,.35);font-size:.9rem}
+.visitor-counter strong{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+/* THREE-COLUMN WEBSITE LAYOUT */
+.layout-wrap{display:grid;grid-template-columns:190px minmax(0,1fr) 230px;gap:22px;max-width:1700px;margin:0 auto;padding:20px;align-items:start}
+.layout-wrap > main{min-width:0;width:100%}
+.side-rail{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow-y:auto;padding:18px;border:1px solid rgba(128,128,128,.25);border-radius:14px;background:var(--card-bg,rgba(128,128,128,.06))}
+.side-rail h3{font-size:1rem;margin:0 0 15px}
+.side-rail ul{list-style:none;padding:0;margin:0}
+.side-rail li{margin-bottom:12px}
+.side-rail a{color:inherit;text-decoration:none;font-size:.86rem;transition:color .2s ease}
+.side-rail a:hover{color:var(--accent,#3498db)}
 /* RIGHT BLOG SIDEBAR */
-
-.blog-item {
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(128,128,128,.2);
-}
-
-.blog-date {
-  display: block;
-  font-size: .75rem;
-  opacity: .7;
-  margin-bottom: 6px;
-}
-
-.blog-item > a {
-  font-weight: 600;
-}
-
-.blog-excerpt {
-  font-size: .8rem;
-  line-height: 1.5;
-  margin: 6px 0 0;
-  opacity: .8;
-}
-
-.blog-all {
-  font-size: .85rem;
-  margin-top: 12px;
-}
-
+.blog-item{padding:12px 0;border-bottom:1px solid rgba(128,128,128,.2)}
+.blog-date{display:block;font-size:.75rem;opacity:.7;margin-bottom:6px}
+.blog-item > a{font-weight:600}
+.blog-excerpt{font-size:.8rem;line-height:1.5;margin:6px 0 0;opacity:.8}
+.blog-all{font-size:.85rem;margin-top:12px}
 /* TABLET */
-
-@media (max-width: 1050px) {
-  .layout-wrap {
-    grid-template-columns: 165px minmax(0, 1fr);
-    gap: 15px;
-    padding: 15px;
-  }
-
-  .side-right {
-    display: none;
-  }
-}
-
+@media (max-width:1050px){.layout-wrap{grid-template-columns:165px minmax(0,1fr);gap:15px;padding:15px}.side-right{display:none}}
 /* MOBILE */
-
-@media (max-width: 700px) {
-  .layout-wrap {
-    display: block;
-    padding: 10px;
-  }
-
-  .side-left,
-  .side-right {
-    display: none;
-  }
-}
-
+@media (max-width:700px){.layout-wrap{display:block;padding:10px}.side-left,.side-right{display:none}}
 </style>
 </head>
-
 <body>
-
-<!-- =====================================
-     HEADER
-===================================== -->
-
 <header id="main-header">
-
-  <a href="#top" class="brand">Aftab Alam<span>, PhD</span></a>
-
-  <button class="nav-toggle" aria-label="Menu" onclick="toggleMenu()">
-    <i class="fas fa-bars"></i>
-  </button>
-
-  <nav class="nav-list" id="nav-list">
-
-    <a class="nav-link" href="#about">About</a>
-    <a class="nav-link" href="#vision">Vision</a>
-    <a class="nav-link" href="#experience">Experience</a>
-    <a class="nav-link" href="#publications">Publications</a>
-    <a class="nav-link" href="#skills">Skills</a>
-    <a class="nav-link" href="#education">Education</a>
-    <a class="nav-link" href="#grants">Grants</a>
-    <a class="nav-link" href="#gallery">Gallery</a>
-
-    <a class="nav-link important-links-btn" href="#important-links">
-      <i class="fas fa-star"></i> Important Links
-    </a>
-
-    <a class="nav-link" href="#contact">Contact</a>
-
-  </nav>
-
-  <div class="controls">
-
-    <button class="icon-btn" onclick="openSearch()" title="Search (Ctrl+K)" aria-label="Search">
-      <i class="fas fa-search"></i>
-    </button>
-
-    <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
-      <i class="fas fa-moon theme-icon"></i>
-    </button>
-
-  </div>
-
+<a href="#top" class="brand">Aftab Alam<span>, PhD</span></a>
+<button class="nav-toggle" aria-label="Menu" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+<nav class="nav-list" id="nav-list">
+<a class="nav-link" href="#about">About</a>
+<a class="nav-link" href="#vision">Vision</a>
+<a class="nav-link" href="#experience">Experience</a>
+<a class="nav-link" href="#publications">Publications</a>
+<a class="nav-link" href="#skills">Skills</a>
+<a class="nav-link" href="#education">Education</a>
+<a class="nav-link" href="#grants">Grants</a>
+<a class="nav-link" href="#gallery">Gallery</a>
+<a class="nav-link important-links-btn" href="#important-links"><i class="fas fa-star"></i> Important Links</a>
+<a class="nav-link" href="#contact">Contact</a>
+</nav>
+<div class="controls">
+<button class="icon-btn" onclick="openSearch()" title="Search (Ctrl+K)" aria-label="Search"><i class="fas fa-search"></i></button>
+<button class="icon-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme"><i class="fas fa-moon theme-icon"></i></button>
+</div>
 </header>
-
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-
-<!-- =====================================
-     THREE-COLUMN LAYOUT
-===================================== -->
-
 <div class="layout-wrap">
-
-
-<!-- =====================================
-     LEFT SIDEBAR: ON THIS PAGE
-===================================== -->
-
 <aside class="side-rail side-left" aria-label="On this page">
-
-  <h3><i class="fas fa-list"></i> On this page</h3>
-
-  <ul>
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#recent">Recent Publications</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#vision">Research Vision</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#grants">Grants</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#important-links">Important Links</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-
+<h3><i class="fas fa-list"></i> On this page</h3>
+<ul>
+<li><a href="#hero">Home</a></li>
+<li><a href="#recent">Recent Publications</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#vision">Research Vision</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#publications">Publications</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#grants">Grants</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#important-links">Important Links</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
 </aside>
-
-
-<!-- =====================================
-     MIDDLE: MAIN WEBSITE CONTENT
-===================================== -->
 
 <main id="top">
-
-
-<!-- HERO -->
-
 <section class="hero" id="hero">
-
-  <video class="hero-video" autoplay muted loop playsinline aria-label="PPI interaction animation">
-    <source src="PPI-interaction.mp4" type="video/mp4">
-  </video>
-
-  <div class="hero-main">
-
-    <figure class="hero-photo">
-
-      <img src="Photo.png"
-           alt="Portrait of Dr. Aftab Alam"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-
-      <div class="photo-fallback" style="display:none">AA</div>
-
-    </figure>
-
-    <div class="hero-inner">
-
-      <p class="eyebrow">Postdoctoral Researcher · Bioinformatics</p>
-
-      <h1>Dr. Aftab Alam</h1>
-
-      <p class="hero-sub">
-        College of Medicine and Health Sciences, United Arab Emirates University, Al Ain, UAE
-      </p>
-
-      <p class="hero-obj">
-        Bioinformatician with expertise in multi-omics data integration,
-        systems biology, and precision medicine, seeking to contribute
-        to research initiatives that translate large-scale biological
-        data into therapeutic and diagnostic advances.
-      </p>
-
-      <div class="hero-cta">
-
-        <a class="btn primary" href="#publications">
-          <i class="fas fa-book-open"></i> Publications
-        </a>
-
-        <a class="btn" href="#contact">
-          <i class="fas fa-envelope"></i> Contact
-        </a>
-
-      </div>
-
-      <div class="profile-links" id="profile-links"></div>
-
-    </div>
-
-  </div>
-
-  <div class="hero-stats">
-
-    <div class="stat">
-      <span class="stat-value" data-target="42" data-suffix="+">42+</span>
-      <span class="stat-label">Journal articles</span>
-    </div>
-
-    <div class="stat">
-      <span class="stat-value" data-target="795" data-suffix="+">795+</span>
-      <span class="stat-label">Citations</span>
-    </div>
-
-    <div class="stat">
-      <span class="stat-value" data-target="15">15</span>
-      <span class="stat-label">h-index</span>
-    </div>
-
-    <div class="stat">
-      <span class="stat-value" data-target="23">23</span>
-      <span class="stat-label">i10-index</span>
-    </div>
-
-    <div class="stat">
-      <span class="stat-value" data-target="8" data-suffix="+">8+</span>
-      <span class="stat-label">Years in bioinformatics</span>
-    </div>
-
-  </div>
-
-  <p class="stat-note">Metrics as reported on Google Scholar.</p>
-
+<video class="hero-video" autoplay muted loop playsinline aria-label="PPI interaction animation"><source src="PPI-interaction.mp4" type="video/mp4"></video>
+<div class="hero-main">
+<figure class="hero-photo">
+<img src="Photo.png" alt="Portrait of Dr. Aftab Alam" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="photo-fallback" style="display:none">AA</div>
+</figure>
+<div class="hero-inner">
+<p class="eyebrow">Postdoctoral Researcher · Bioinformatics</p>
+<h1>Dr. Aftab Alam</h1>
+<p class="hero-sub">College of Medicine and Health Sciences, United Arab Emirates University, Al Ain, UAE</p>
+<p class="hero-obj">Bioinformatician with expertise in multi-omics data integration, systems biology, and precision medicine, seeking to contribute to research initiatives that translate large-scale biological data into therapeutic and diagnostic advances.</p>
+<div class="hero-cta">
+<a class="btn primary" href="#publications"><i class="fas fa-book-open"></i> Publications</a>
+<a class="btn" href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+</div>
+<div class="profile-links" id="profile-links"></div>
+</div>
+</div>
+<div class="hero-stats">
+<div class="stat"><span class="stat-value" data-target="42" data-suffix="+">42+</span><span class="stat-label">Journal articles</span></div>
+<div class="stat"><span class="stat-value" data-target="795" data-suffix="+">795+</span><span class="stat-label">Citations</span></div>
+<div class="stat"><span class="stat-value" data-target="15">15</span><span class="stat-label">h-index</span></div>
+<div class="stat"><span class="stat-value" data-target="23">23</span><span class="stat-label">i10-index</span></div>
+<div class="stat"><span class="stat-value" data-target="8" data-suffix="+">8+</span><span class="stat-label">Years in bioinformatics</span></div>
+</div>
+<p class="stat-note">Metrics as reported on Google Scholar.</p>
 </section>
-
-
-<!-- RECENT PUBLICATIONS -->
 
 <section id="recent" class="section reveal">
-
-  <h2><i class="fas fa-bolt"></i> Recent Publications</h2>
-
-  <div class="marquee" id="recent-marquee" aria-label="Recent publications, scrolling">
-    <div class="marquee-track" id="recent-track"></div>
-  </div>
-
-  <p class="muted small">
-    Hover to pause.
-    <a href="#publications">See the full list →</a>
-  </p>
-
+<h2><i class="fas fa-bolt"></i> Recent Publications</h2>
+<div class="marquee" id="recent-marquee" aria-label="Recent publications, scrolling"><div class="marquee-track" id="recent-track"></div></div>
+<p class="muted small">Hover to pause. <a href="#publications">See the full list →</a></p>
 </section>
-
-
-<!-- ABOUT -->
 
 <section id="about" class="section reveal">
-
-  <h2>About &amp; Research Interests</h2>
-
-  <p class="lead">
-    Over seven years of bioinformatics experience, specialising in
-    multi-omics data analysis across transcriptomics, proteomics,
-    metabolomics, and microbiomics, with expertise in biological
-    networks and systems biology, drug design and development,
-    and personalised medicine.
-  </p>
-
-  <div class="chips" id="interests"></div>
-
-  <div class="actions-row">
-    <button class="btn" onclick="summarise()">
-      <i class="fas fa-wand-magic-sparkles"></i> Quick summary
-    </button>
-  </div>
-
-  <div id="summary-box" class="result-box" style="display:none"></div>
-
+<h2>About &amp; Research Interests</h2>
+<p class="lead">Over seven years of bioinformatics experience, specialising in multi-omics data analysis across transcriptomics, proteomics, metabolomics, and microbiomics, with expertise in biological networks and systems biology, drug design and development, and personalised medicine.</p>
+<div class="chips" id="interests"></div>
+<div class="actions-row"><button class="btn" onclick="summarise()"><i class="fas fa-wand-magic-sparkles"></i> Quick summary</button></div>
+<div id="summary-box" class="result-box" style="display:none"></div>
 </section>
-
-
-<!-- RESEARCH VISION -->
 
 <section id="vision" class="section reveal">
-
-  <h2><i class="fas fa-flask-vial"></i> Research Vision &amp; Lab Strategy</h2>
-
-  <div class="vision-box">
-
-    <p class="lead">
-      I am actively seeking an <strong>Assistant Professorship</strong>
-      with the clear objective of establishing an independent research
-      group focused on <strong>multi-omics</strong>,
-      <strong>computational biology</strong>,
-      <strong>AI/ML</strong>,
-      <strong>network-based biomedical research</strong>, and
-      <strong>collaborative translational research</strong>.
-    </p>
-
-  </div>
-
-  <div class="card-grid vision-cards">
-
-    <article class="card">
-      <i class="fas fa-layer-group vision-ico"></i>
-      <h3>Multi-Omics Integration</h3>
-      <p>
-        Building scalable pipelines that unify transcriptomics,
-        proteomics, metabolomics, and microbiomics into coherent,
-        interpretable biological stories.
-      </p>
-    </article>
-
-    <article class="card">
-      <i class="fas fa-robot vision-ico"></i>
-      <h3>AI/ML for Biomedicine</h3>
-      <p>
-        Developing and applying machine learning, deep learning,
-        and explainable AI models to uncover biomarkers, drug targets,
-        and patient-stratification signatures.
-      </p>
-    </article>
-
-    <article class="card">
-      <i class="fas fa-diagram-project vision-ico"></i>
-      <h3>Network-Based Research</h3>
-      <p>
-        Leveraging protein–protein interaction and gene-regulatory
-        networks to decode disease mechanisms and identify synthetic-lethal
-        and repurposable drug targets.
-      </p>
-    </article>
-
-    <article class="card">
-      <i class="fas fa-handshake-angle vision-ico"></i>
-      <h3>Translational Collaboration</h3>
-      <p>
-        Partnering with clinicians, experimental biologists, and industry
-        to translate computational findings into diagnostics and
-        therapeutic strategies.
-      </p>
-    </article>
-
-  </div>
-
+<h2><i class="fas fa-flask-vial"></i> Research Vision &amp; Lab Strategy</h2>
+<div class="vision-box">
+<p class="lead">I am actively seeking an <strong>Assistant Professorship</strong> with the clear objective of establishing an independent research group focused on <strong>multi-omics</strong>, <strong>computational biology</strong>, <strong>AI/ML</strong>, <strong>network-based biomedical research</strong>, and <strong>collaborative translational research</strong>.</p>
+</div>
+<div class="card-grid vision-cards">
+<article class="card"><i class="fas fa-layer-group vision-ico"></i><h3>Multi-Omics Integration</h3><p>Building scalable pipelines that unify transcriptomics, proteomics, metabolomics, and microbiomics into coherent, interpretable biological stories.</p></article>
+<article class="card"><i class="fas fa-robot vision-ico"></i><h3>AI/ML for Biomedicine</h3><p>Developing and applying machine learning, deep learning, and explainable AI models to uncover biomarkers, drug targets, and patient-stratification signatures.</p></article>
+<article class="card"><i class="fas fa-diagram-project vision-ico"></i><h3>Network-Based Research</h3><p>Leveraging protein–protein interaction and gene-regulatory networks to decode disease mechanisms and identify synthetic-lethal and repurposable drug targets.</p></article>
+<article class="card"><i class="fas fa-handshake-angle vision-ico"></i><h3>Translational Collaboration</h3><p>Partnering with clinicians, experimental biologists, and industry to translate computational findings into diagnostics and therapeutic strategies.</p></article>
+</div>
 </section>
-
-
-<!-- EXPERIENCE -->
 
 <section id="experience" class="section reveal">
-
-  <h2>Postdoctoral Training</h2>
-
-  <div class="timeline">
-
-    <div class="tl-item">
-      <span class="tl-date">2023 – Present</span>
-      <h3>Postdoctoral Researcher</h3>
-      <p>United Arab Emirates University (UAEU), Al-Ain, UAE</p>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-date">2022 – 2023</span>
-      <h3>Postdoctoral Researcher</h3>
-      <p>Memorial Sloan Kettering Cancer Center (MSKCC), New York City, USA</p>
-    </div>
-
-  </div>
-
+<h2>Postdoctoral Training</h2>
+<div class="timeline">
+<div class="tl-item"><span class="tl-date">2023 – Present</span><h3>Postdoctoral Researcher</h3><p>United Arab Emirates University (UAEU), Al-Ain, UAE</p></div>
+<div class="tl-item"><span class="tl-date">2022 – 2023</span><h3>Postdoctoral Researcher</h3><p>Memorial Sloan Kettering Cancer Center (MSKCC), New York City, USA</p></div>
+</div>
 </section>
-
-
-<!-- PUBLICATIONS -->
 
 <section id="publications" class="section reveal">
-
-  <h2>Publications</h2>
-
-  <p class="muted">
-    Listed in reverse chronological order, 2026 back to 2021.
-    † denotes equal contribution.
-  </p>
-
-  <div class="pub-tools">
-
-    <div class="search-wrap">
-      <i class="fas fa-search"></i>
-      <input id="pub-search"
-             type="search"
-             placeholder="Search title, author, journal, year…"
-             oninput="filterPubs()"
-             aria-label="Search publications">
-    </div>
-
-    <div class="tag-row" id="tag-row"></div>
-
-  </div>
-
-  <p id="pub-status" class="muted small"></p>
-
-  <ol class="pub-list" id="pub-list"></ol>
-
-  <h3 class="sub">Manuscripts Submitted / Under Preparation (2027–2028)</h3>
-
-  <ul class="pub-list pipeline" id="pipeline-list"></ul>
-
-  <h3 class="sub">Publication &amp; Citation Overview</h3>
-
-  <table class="overview">
-
-    <thead>
-      <tr>
-        <th>Type of Publication</th>
-        <th>Number</th>
-      </tr>
-    </thead>
-
-    <tbody>
-
-      <tr>
-        <td>Articles in International Refereed Journals</td>
-        <td>More than 42 (Google Scholar)</td>
-      </tr>
-
-      <tr>
-        <td>Books / Book Chapters</td>
-        <td>1 / 3</td>
-      </tr>
-
-      <tr>
-        <td>Number of Citations</td>
-        <td>More than 795 (Google Scholar)</td>
-      </tr>
-
-      <tr>
-        <td>h-index / i10-index</td>
-        <td>15 / 23 (Google Scholar)</td>
-      </tr>
-
-    </tbody>
-
-  </table>
-
+<h2>Publications</h2>
+<p class="muted">Listed in reverse chronological order, 2026 back to 2021. † denotes equal contribution.</p>
+<div class="pub-tools">
+<div class="search-wrap"><i class="fas fa-search"></i><input id="pub-search" type="search" placeholder="Search title, author, journal, year…" oninput="filterPubs()" aria-label="Search publications"></div>
+<div class="tag-row" id="tag-row"></div>
+</div>
+<p id="pub-status" class="muted small"></p>
+<ol class="pub-list" id="pub-list"></ol>
+<h3 class="sub">Manuscripts Submitted / Under Preparation (2027–2028)</h3>
+<ul class="pub-list pipeline" id="pipeline-list"></ul>
+<h3 class="sub">Publication &amp; Citation Overview</h3>
+<table class="overview">
+<thead><tr><th>Type of Publication</th><th>Number</th></tr></thead>
+<tbody>
+<tr><td>Articles in International Refereed Journals</td><td>More than 42 (Google Scholar)</td></tr>
+<tr><td>Books / Book Chapters</td><td>1 / 3</td></tr>
+<tr><td>Number of Citations</td><td>More than 795 (Google Scholar)</td></tr>
+<tr><td>h-index / i10-index</td><td>15 / 23 (Google Scholar)</td></tr>
+</tbody>
+</table>
 </section>
-
-
-<!-- SKILLS -->
 
 <section id="skills" class="section reveal">
-
-  <h2>Professional Skills</h2>
-
-  <div class="skill-grid" id="skill-grid"></div>
-
+<h2>Professional Skills</h2>
+<div class="skill-grid" id="skill-grid"></div>
 </section>
-
-
-<!-- EDUCATION -->
 
 <section id="education" class="section reveal">
-
-  <h2>Academic Qualifications</h2>
-
-  <div class="card-grid">
-
-    <article class="card">
-      <span class="badge">2021</span>
-      <h3>Ph.D.</h3>
-      <p>
-        Centre for Interdisciplinary Research in Basic Sciences,
-        JMI University, New Delhi, India.
-      </p>
-      <p class="muted small">
-        <em>Thesis:</em> Network Meta-Analysis of Human Gene Expression
-        Profiles to Identify Potential Therapeutic Targets for
-        Tuberculosis Infection.
-      </p>
-    </article>
-
-    <article class="card">
-      <span class="badge">2015</span>
-      <h3>M.Phil.</h3>
-      <p>
-        Centre for Interdisciplinary Research in Basic Sciences,
-        JMI University, New Delhi, India.
-      </p>
-    </article>
-
-    <article class="card">
-      <span class="badge">2013</span>
-      <h3>M.Sc. Bioinformatics</h3>
-      <p>Jamia Millia Islamia University, New Delhi, India.</p>
-    </article>
-
-    <article class="card">
-      <span class="badge">2010</span>
-      <h3>B.Sc. (Hons.) Chemistry</h3>
-      <p>Aligarh Muslim University, India.</p>
-    </article>
-
-  </div>
-
-  <h3 class="sub">Scientific Societies</h3>
-
-  <p>
-    Life Member, <strong>Bioinformatics and Drug Discovery Society</strong>
-    (BIDDS17-133), India.
-  </p>
-
+<h2>Academic Qualifications</h2>
+<div class="card-grid">
+<article class="card"><span class="badge">2021</span><h3>Ph.D.</h3><p>Centre for Interdisciplinary Research in Basic Sciences, JMI University, New Delhi, India.</p><p class="muted small"><em>Thesis:</em> Network Meta-Analysis of Human Gene Expression Profiles to Identify Potential Therapeutic Targets for Tuberculosis Infection.</p></article>
+<article class="card"><span class="badge">2015</span><h3>M.Phil.</h3><p>Centre for Interdisciplinary Research in Basic Sciences, JMI University, New Delhi, India.</p></article>
+<article class="card"><span class="badge">2013</span><h3>M.Sc. Bioinformatics</h3><p>Jamia Millia Islamia University, New Delhi, India.</p></article>
+<article class="card"><span class="badge">2010</span><h3>B.Sc. (Hons.) Chemistry</h3><p>Aligarh Muslim University, India.</p></article>
+</div>
+<h3 class="sub">Scientific Societies</h3>
+<p>Life Member, <strong>Bioinformatics and Drug Discovery Society</strong> (BIDDS17-133), India.</p>
 </section>
-
-
-<!-- GRANTS -->
 
 <section id="grants" class="section reveal">
-
-  <h2>Key Achievements: Projects &amp; Grants Awarded</h2>
-
-  <div class="card-grid">
-
-    <article class="card">
-      <span class="badge">2019 – 2021</span>
-      <h3>Young Scientist Fellowship</h3>
-      <p>
-        Principal Investigator (PI). Department of Health Research
-        (DHR), Government of India. Ref. No. R.12014/06/2019-HR.
-        April 2019 – October 2021 (2.5 years).
-      </p>
-    </article>
-
-    <article class="card">
-      <span class="badge">2019</span>
-      <h3>Senior Research Fellow (SRF)</h3>
-      <p>
-        Indian Council of Medical Research (ICMR), New Delhi, India.
-        Awarded in 2019 for 3 years. Ref. No. ISRM/11(63)/2019.
-      </p>
-    </article>
-
-    <article class="card">
-      <span class="badge">2018</span>
-      <h3>International Travel Grant – ICTP</h3>
-      <p>
-        Awarded a travel grant by the International Centre for
-        Theoretical Physics (ICTP), Trieste, Italy, to attend
-        a workshop on Quantitative Biology.
-      </p>
-    </article>
-
-  </div>
-
+<h2>Key Achievements: Projects &amp; Grants Awarded</h2>
+<div class="card-grid">
+<article class="card"><span class="badge">2019 – 2021</span><h3>Young Scientist Fellowship</h3><p>Principal Investigator (PI). Department of Health Research (DHR), Government of India. Ref. No. R.12014/06/2019-HR. April 2019 – October 2021 (2.5 years).</p></article>
+<article class="card"><span class="badge">2019</span><h3>Senior Research Fellow (SRF)</h3><p>Indian Council of Medical Research (ICMR), New Delhi, India. Awarded in 2019 for 3 years. Ref. No. ISRM/11(63)/2019.</p></article>
+<article class="card"><span class="badge">2018</span><h3>International Travel Grant – ICTP</h3><p>Awarded a travel grant by the International Centre for Theoretical Physics (ICTP), Trieste, Italy, to attend a workshop on Quantitative Biology.</p></article>
+</div>
 </section>
-
-
-<!-- GALLERY -->
 
 <section id="gallery" class="section reveal">
-
-  <h2>Lab Gallery</h2>
-
-  <p class="muted">Moments from our lab. Click a photo to enlarge.</p>
-
-  <div class="gallery-grid" id="gallery-grid"></div>
-
+<h2>Lab Gallery</h2>
+<p class="muted">Moments from our lab. Click a photo to enlarge.</p>
+<div class="gallery-grid" id="gallery-grid"></div>
 </section>
-
-
-<!-- IMPORTANT LINKS -->
 
 <section id="important-links" class="section">
-
-  <h2><i class="fas fa-star"></i> Important Links</h2>
-
-  <p class="lead">
-    Download my CV and explore bioinformatics scripts, computational
-    tools, databases, data sources, and curated research resources
-    for biological data analysis, multi-omics integration,
-    and systems biology.
-  </p>
-
-  <div class="card-grid">
-
-    <article class="card">
-      <i class="fas fa-file-pdf vision-ico"></i>
-      <h3>Curriculum Vitae</h3>
-      <p>Download my latest academic CV in PDF format.</p>
-      <a class="btn primary" href="files/Aftab_CV__2026.pdf" download>
-        <i class="fas fa-download"></i> Download CV
-      </a>
-    </article>
-
-    <article class="card">
-      <i class="fas fa-code vision-ico"></i>
-      <h3>Bioinformatics Scripts</h3>
-      <p>Useful Python, R, and Linux scripts for biological data analysis.</p>
-      <a class="btn" href="https://github.com/aftab3866"
-         target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-github"></i> View Scripts
-      </a>
-    </article>
-
-    <article class="card">
-
-      <i class="fas fa-chart-line vision-ico"></i>
-
-      <h3>Data Analysis Resources</h3>
-
-      <p>
-        Resources for omics data processing, statistical analysis,
-        and bioinformatics learning.
-      </p>
-
-      <a class="btn"
-         href="https://github.com/aftab3866/DataAnalysisResources"
-         target="_blank" rel="noopener noreferrer">
-        <i class="fas fa-external-link-alt"></i> Explore Tools
-      </a>
-
-      <a class="btn"
-         href="https://github.com/aftab3866/Bioinformatics-Learning-A-Self-Study-Guide"
-         target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-github"></i> Bioinformatics Self-Study Guide
-      </a>
-
-    </article>
-
-    <article class="card">
-      <i class="fas fa-database vision-ico"></i>
-      <h3>Tools &amp; Shiny Apps</h3>
-      <p>
-        Access the Shiny app for data analysis, data integration,
-        and downstream analysis.
-      </p>
-      <a class="btn" href="https://github.com/aftab3866/Tools"
-         target="_blank" rel="noopener noreferrer">
-        <i class="fas fa-external-link-alt"></i> Access the Shiny apps
-      </a>
-    </article>
-
-  </div>
-
+<h2><i class="fas fa-star"></i> Important Links</h2>
+<p class="lead">Download my CV and explore bioinformatics scripts, computational tools, databases, data sources, and curated research resources for biological data analysis, multi-omics integration, and systems biology.</p>
+<div class="card-grid">
+<article class="card"><i class="fas fa-file-pdf vision-ico"></i><h3>Curriculum Vitae</h3><p>Download my latest academic CV in PDF format.</p><a class="btn primary" href="files/Aftab_CV__2026.pdf" download><i class="fas fa-download"></i> Download CV</a></article>
+<article class="card"><i class="fas fa-code vision-ico"></i><h3>Bioinformatics Scripts</h3><p>Useful Python, R, and Linux scripts for biological data analysis.</p><a class="btn" href="https://github.com/aftab3866" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View Scripts</a></article>
+<article class="card">
+<i class="fas fa-chart-line vision-ico"></i>
+<h3>Data Analysis Resources</h3>
+<p>Resources for omics data processing, statistical analysis, and bioinformatics learning.</p>
+<a class="btn" href="https://github.com/aftab3866/DataAnalysisResources" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Explore Tools</a>
+<a class="btn" href="https://github.com/aftab3866/Bioinformatics-Learning-A-Self-Study-Guide" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Bioinformatics Self-Study Guide</a>
+</article>
+<article class="card"><i class="fas fa-database vision-ico"></i><h3>Tools &amp; Shiny Apps</h3><p>Access the Shiny app for data analysis, data integration, and downstream analysis.</p><a class="btn" href="https://github.com/aftab3866/Tools" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Access the Shiny apps</a></article>
+</div>
 </section>
-
-
-<!-- CONTACT -->
 
 <section id="contact" class="section reveal">
-
-  <h2>Contact</h2>
-
-  <div class="contact-grid">
-
-    <div>
-
-      <p>
-        <i class="fas fa-building-columns"></i>
-        1E194, College of Medicine and Health Sciences,
-        United Arab Emirates University, Al Ain, UAE
-      </p>
-
-      <p>
-        <i class="fas fa-envelope"></i>
-        <a href="mailto:aftabal@uaeu.ac.ae">aftabal@uaeu.ac.ae</a>
-
-        <button class="mini"
-                onclick="copyText('aftabal@uaeu.ac.ae', this)"
-                title="Copy email">
-          <i class="fas fa-copy"></i>
-        </button>
-      </p>
-
-      <p>
-        <i class="fas fa-mobile-screen-button"></i>
-        +917 55 599 6324
-      </p>
-
-      <p>
-        <i class="fas fa-phone-volume"></i>
-        +917 37137527
-      </p>
-
-    </div>
-
-    <form id="contact-form" onsubmit="return sendMail(event)">
-
-      <input id="c-name" placeholder="Your name" required>
-
-      <input id="c-subject" placeholder="Subject" required>
-
-      <textarea id="c-message"
-                rows="5"
-                placeholder="Your message"
-                required></textarea>
-
-      <button class="btn primary" type="submit">
-        <i class="fas fa-paper-plane"></i> Send
-      </button>
-
-    </form>
-
-  </div>
-
-
-  <!-- GOOGLE MAP -->
-
-  <div class="map-wrap">
-
-    <iframe
-      title="Map: College of Medicine and Health Sciences, UAEU, Al Ain"
-      src="https://maps.google.com/maps?q=24.1968462,55.652293&amp;z=17&amp;output=embed"
-      loading="lazy"
-      allowfullscreen
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-
-  </div>
-
-  <a class="map-link"
-     href="https://www.google.com/maps/place/College+Of+Medicine+and+Health+Sciences/@24.1968462,55.6497181,17z/data=!3m1!4b1!4m6!3m5!1s0x3e8aae160a16c55b:0x1ce92078ba214abd!8m2!3d24.1968462!4d55.652293!16s%2Fg%2F1hhhnyqg6"
-     target="_blank"
-     rel="noopener noreferrer">
-
-    <i class="fas fa-location-dot"></i> Open in Google Maps
-
-  </a>
-
+<h2>Contact</h2>
+<div class="contact-grid">
+<div>
+<p><i class="fas fa-building-columns"></i> 1E194, College of Medicine and Health Sciences, United Arab Emirates University, Al Ain, UAE</p>
+<p><i class="fas fa-envelope"></i> <a href="mailto:aftabal@uaeu.ac.ae">aftabal@uaeu.ac.ae</a> <button class="mini" onclick="copyText('aftabal@uaeu.ac.ae', this)" title="Copy email"><i class="fas fa-copy"></i></button></p>
+<p><i class="fas fa-mobile-screen-button"></i> +917 55 599 6324</p>
+<p><i class="fas fa-phone-volume"></i> +917 37137527</p>
+</div>
+<form id="contact-form" onsubmit="return sendMail(event)">
+<input id="c-name" placeholder="Your name" required>
+<input id="c-subject" placeholder="Subject" required>
+<textarea id="c-message" rows="5" placeholder="Your message" required></textarea>
+<button class="btn primary" type="submit"><i class="fas fa-paper-plane"></i> Send</button>
+</form>
+</div>
+<div class="map-wrap">
+<iframe title="Map: College of Medicine and Health Sciences, UAEU, Al Ain" src="https://maps.google.com/maps?q=24.1968462,55.652293&amp;z=17&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<a class="map-link" href="https://www.google.com/maps/place/College+Of+Medicine+and+Health+Sciences/@24.1968462,55.6497181,17z/data=!3m1!4b1!4m6!3m5!1s0x3e8aae160a16c55b:0x1ce92078ba214abd!8m2!3d24.1968462!4d55.652293!16s%2Fg%2F1hhhnyqg6" target="_blank" rel="noopener noreferrer"><i class="fas fa-location-dot"></i> Open in Google Maps</a>
 </section>
-
-
 </main>
 
-
-<!-- =====================================
-     RIGHT SIDEBAR: MY BLOG
-===================================== -->
-
 <aside class="side-rail side-right" aria-label="My Blog">
-
-  <h3><i class="fas fa-blog"></i> My Blog</h3>
-
-  <article class="blog-item">
-
-    <span class="blog-date">Dec 2026</span>
-
-    <a href="/blog/omics-precision-medicine">
-      Multi-omics in precision medicine
-    </a>
-
-    <p class="blog-excerpt">
-      How integrating layers of biological data improves therapeutic targeting.
-    </p>
-
-  </article>
-
-  <article class="blog-item">
-
-    <span class="blog-date">Nov 2026</span>
-
-    <a href="/blog/pdac-network-analysis">
-      Network analysis in PDAC
-    </a>
-
-    <p class="blog-excerpt">
-      Lessons from machine learning on pancreatic cancer datasets.
-    </p>
-
-  </article>
-
-  <article class="blog-item">
-
-    <span class="blog-date">Oct 2026</span>
-
-    <a href="/blog/immunology-gif">
-      Immunology Network GIF
-    </a>
-
-    <p class="blog-excerpt">
-      Visualizing immune signaling as a dynamic network.
-    </p>
-
-  </article>
-
-  <p class="blog-all">
-    <a href="/blog/">View all posts →</a>
-  </p>
-
+<h3><i class="fas fa-blog"></i> My Blog</h3>
+<article class="blog-item">
+<span class="blog-date">Dec 2026</span>
+<a href="/blog/omics-precision-medicine">Multi-omics in precision medicine</a>
+<p class="blog-excerpt">How integrating layers of biological data improves therapeutic targeting.</p>
+</article>
+<article class="blog-item">
+<span class="blog-date">Nov 2026</span>
+<a href="/blog/pdac-network-analysis">Network analysis in PDAC</a>
+<p class="blog-excerpt">Lessons from machine learning on pancreatic cancer datasets.</p>
+</article>
+<article class="blog-item">
+<span class="blog-date">Oct 2026</span>
+<a href="/blog/immunology-gif">Immunology Network GIF</a>
+<p class="blog-excerpt">Visualizing immune signaling as a dynamic network.</p>
+</article>
+<p class="blog-all"><a href="/blog/">View all posts →</a></p>
 </aside>
-
-
 </div>
-<!-- END THREE-COLUMN LAYOUT -->
-
-
-<!-- =====================================
-     FOOTER
-===================================== -->
 
 <footer>
-
-  <p class="eyebrow">RESEARCH &amp; COLLABORATION</p>
-
-  <p class="rotation-gif">
-    <img src="gallery/Rotating%20word.gif"
-         alt="Rotating research words">
-  </p>
-
-  <h2>Have a research idea?</h2>
-
-  <p>
-    I welcome opportunities for research collaboration,
-    scientific discussions, and speaking engagements
-    that advance innovation and interdisciplinary research.
-  </p>
-
-  <p>
-    <a href="mailto:aftabal@uaeu.ac.ae">aftabal@uaeu.ac.ae</a>
-    <span aria-hidden="true"> | </span>
-    <a href="mailto:aftab07alig@gmail.com">aftab07alig@gmail.com</a>
-  </p>
-
-  <p class="muted small">
-    © <span id="yr"></span> Dr. Aftab Alam · All rights reserved.
-  </p>
-
-  <p class="muted small">Last updated: December, 2026</p>
-
+<p class="eyebrow">RESEARCH &amp; COLLABORATION</p>
+<p class="rotation-gif"><img src="gallery/Rotating%20word.gif" alt="Rotating research words"></p>
+<h2>Have a research idea?</h2>
+<p>I welcome opportunities for research collaboration, scientific discussions, and speaking engagements that advance innovation and interdisciplinary research.</p>
+<p><a href="mailto:aftabal@uaeu.ac.ae">aftabal@uaeu.ac.ae</a> <span aria-hidden="true"> | </span> <a href="mailto:aftab07alig@gmail.com">aftab07alig@gmail.com</a></p>
+<p class="muted small">© <span id="yr"></span> Dr. Aftab Alam · All rights reserved.</p>
+<p class="muted small">Last updated: December, 2026</p>
 </footer>
 
-
-<!-- =====================================
-     BACK TO TOP
-===================================== -->
-
 <button id="back-to-top" aria-label="Back to top">
-
-  <svg width="48" height="48" viewBox="0 0 48 48">
-    <circle class="ring-bg" cx="24" cy="24" r="21"/>
-    <circle class="progress-ring__circle" cx="24" cy="24" r="21"/>
-  </svg>
-
-  <i class="fas fa-arrow-up"></i>
-
+<svg width="48" height="48" viewBox="0 0 48 48">
+<circle class="ring-bg" cx="24" cy="24" r="21"/>
+<circle class="progress-ring__circle" cx="24" cy="24" r="21"/>
+</svg>
+<i class="fas fa-arrow-up"></i>
 </button>
-
-
-<!-- SECTION RAIL -->
 
 <div id="section-rail" aria-hidden="true"></div>
 
-
-<!-- =====================================
-     WHATSAPP BUTTON
-===================================== -->
-
-<a id="whatsapp-btn"
-   href="https://wa.me/971555996324?text=Hello%20Dr.%20Alam%2C%20I%20visited%20your%20website."
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Chat on WhatsApp">
-
-  <i class="fab fa-whatsapp"></i>
-
-  <span class="wa-tip">Chat on WhatsApp</span>
-
+<a id="whatsapp-btn" href="https://wa.me/971555996324?text=Hello%20Dr.%20Alam%2C%20I%20visited%20your%20website." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+<i class="fab fa-whatsapp"></i>
+<span class="wa-tip">Chat on WhatsApp</span>
 </a>
 
-
-<!-- =====================================
-     AI CHAT ASSISTANT
-===================================== -->
-
-<button id="chat-toggle"
-        onclick="toggleChat()"
-        aria-label="Open assistant">
-
-  <i class="fas fa-comments"></i>
-
-</button>
-
+<button id="chat-toggle" onclick="toggleChat()" aria-label="Open assistant"><i class="fas fa-comments"></i></button>
 <div id="chat-window" role="dialog" aria-label="Aftab's AI Assistant">
-
-  <div class="chat-head">
-
-    <strong>Aftab's AI Assistant</strong>
-
-    <button class="mini" onclick="toggleChat()" aria-label="Close">
-      <i class="fas fa-xmark"></i>
-    </button>
-
-  </div>
-
-  <div id="chat-body"></div>
-
-  <div class="chat-quick" id="chat-quick"></div>
-
-  <div class="chat-input">
-
-    <input id="chat-input"
-           placeholder="Ask about Dr. Alam's work…"
-           onkeydown="if(event.key==='Enter')sendChat()">
-
-    <button class="btn primary" onclick="sendChat()">
-      <i class="fas fa-paper-plane"></i>
-    </button>
-
-  </div>
-
+<div class="chat-head">
+<strong>Aftab's AI Assistant</strong>
+<button class="mini" onclick="toggleChat()" aria-label="Close"><i class="fas fa-xmark"></i></button>
+</div>
+<div id="chat-body"></div>
+<div class="chat-quick" id="chat-quick"></div>
+<div class="chat-input">
+<input id="chat-input" placeholder="Ask about Dr. Alam's work…" onkeydown="if(event.key==='Enter')sendChat()">
+<button class="btn primary" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+</div>
 </div>
 
-
-<!-- =====================================
-     SEARCH PALETTE
-===================================== -->
-
-<div id="srch-overlay"
-     onclick="if(event.target===this)closeSearch()">
-
-  <div class="srch-box">
-
-    <input id="srch-input"
-           placeholder="Search the whole site… (Esc to close)"
-           autocomplete="off">
-
-    <div id="srch-body"></div>
-
-  </div>
-
+<div id="srch-overlay" onclick="if(event.target===this)closeSearch()">
+<div class="srch-box">
+<input id="srch-input" placeholder="Search the whole site… (Esc to close)" autocomplete="off">
+<div id="srch-body"></div>
+</div>
 </div>
 
-
-<!-- =====================================
-     LIGHTBOX
-===================================== -->
-
-<div id="lightbox"
-     onclick="if(event.target===this)closeLightbox()">
-
-  <button class="lb-btn lb-close"
-          onclick="closeLightbox()"
-          aria-label="Close">
-
-    <i class="fas fa-xmark"></i>
-
-  </button>
-
-  <button class="lb-btn lb-prev"
-          onclick="lbMove(-1)"
-          aria-label="Previous">
-
-    <i class="fas fa-chevron-left"></i>
-
-  </button>
-
-  <figure>
-
-    <img id="lb-img" alt="">
-
-    <figcaption id="lb-cap"></figcaption>
-
-  </figure>
-
-  <button class="lb-btn lb-next"
-          onclick="lbMove(1)"
-          aria-label="Next">
-
-    <i class="fas fa-chevron-right"></i>
-
-  </button>
-
+<div id="lightbox" onclick="if(event.target===this)closeLightbox()">
+<button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Close"><i class="fas fa-xmark"></i></button>
+<button class="lb-btn lb-prev" onclick="lbMove(-1)" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+<figure>
+<img id="lb-img" alt="">
+<figcaption id="lb-cap"></figcaption>
+</figure>
+<button class="lb-btn lb-next" onclick="lbMove(1)" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
 </div>
-
-
-<!-- =====================================
-     MODAL
-===================================== -->
 
 <div id="modal" onclick="if(event.target===this)closeModal()">
-
-  <div class="modal-box">
-
-    <button class="mini close"
-            onclick="closeModal()"
-            aria-label="Close">
-
-      <i class="fas fa-xmark"></i>
-
-    </button>
-
-    <div id="modal-content"></div>
-
-  </div>
-
+<div class="modal-box">
+<button class="mini close" onclick="closeModal()" aria-label="Close"><i class="fas fa-xmark"></i></button>
+<div id="modal-content"></div>
+</div>
 </div>
 
-
-<!-- JAVASCRIPT -->
-
 <script src="script.js"></script>
-
 </body>
 </html>
