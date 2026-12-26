@@ -404,9 +404,9 @@ footer > p {
 
 .layout-wrap {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 280px;
-  gap: 1.5rem;
-  max-width: 1720px;
+  grid-template-columns: 190px minmax(0, 1fr) 250px;
+  gap: 1.2rem;
+  max-width: 1500px;
   margin: 0 auto;
   padding: var(--hdr) 1.5rem 3rem;
   align-items: start;
