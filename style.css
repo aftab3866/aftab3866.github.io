@@ -377,7 +377,7 @@ footer {
 
 /* Compact rotating word GIF in footer */
 .rotation-gif {
-  margin: 0 auto -30px !important;
+  margin: 0 auto -20px !important;
   padding: 0;
   text-align: center;
   line-height: 0;
