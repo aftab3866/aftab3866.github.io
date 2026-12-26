@@ -515,4 +515,32 @@ footer > p {
   .layout-wrap > main { order: 1; }
 }
 
+/* Compact Research Feed with Read More */
+.blog-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  line-clamp: 4;
+  line-height: 1.6;
+}
+
+.blog-excerpt.expanded {
+  display: block;
+  overflow: visible;
+}
+
+.read-more {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
 
