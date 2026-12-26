@@ -282,7 +282,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;border-top:1px solid var(--borde
 .important-links-btn {
   color: #ffd166 !important;
   font-weight: 700;
-  border: 1px solid #ffd166;
+  border: 1px solid #0b9df7;
   border-radius: 6px;
   padding: 8px 12px;
   animation: importantLinksBlink 1.2s infinite;
@@ -301,7 +301,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;border-top:1px solid var(--borde
     box-shadow: 0 0 5px rgba(255, 209, 102, 0.25);
   }
   50% {
-    opacity: 0.55;
+    opacity: 0.65;
     box-shadow: 0 0 12px rgba(255, 209, 102, 0.7);
   }
 }
@@ -377,7 +377,7 @@ footer {
 
 /* Compact rotating word GIF in footer */
 .rotation-gif {
-  margin: 0 auto -20px !important;
+  margin: 0 auto -10px !important;
   padding: 0;
   text-align: center;
   line-height: 0;
