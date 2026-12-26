@@ -112,9 +112,9 @@ skills: [
     ["immuno", "Immunology"], ["infection", "Infection"], ["omics", "Omics"], ["structural", "Structural"], ["drug", "Drug design"]
   ],
   pipeline: [
-    { status: "Submitted", authors: "Idriss I, Ahmed M, Al-Sbiei A, Alam A, Abubacker A, Bashir GH, Mohamed YA, Labania L, Kishore U, Al-Marzooq F, Fernandez-Cabezudo MZ, Al-Ramadi BK",
-      title: "Gut Microbiota-Dependent Immune Remodeling Mediates the Therapeutic Antitumor Activity of Oral Manuka Honey in Experimental Colorectal Cancer",
-      journal: "Frontiers in Immunology (2026) — manuscript submitted" },
+     { status: "Forthcoming", authors: "Aftab Alam & Al-Ramadi BK (Editors)",
+       title: "Systems Immunology: Integrative Approaches to Immune Mechanisms, Networks, and Disease",
+      journal: "Springer Nature (2027) — forthcoming book" },
     { status: "In preparation", authors: "Chkier D†, Alam A†, Al-Sbiei A, Mohamed YA, Fernandez-Cabezudo MJ, Liu W, Al-Ramadi BK",
       title: "MyD88 regulates the threshold of antigen receptor signaling in B lymphocytes",
       journal: "(2026) — manuscript in preparation" },
