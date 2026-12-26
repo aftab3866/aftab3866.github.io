@@ -413,148 +413,55 @@ footer > p {
 
 /* for side space*/
 /* ============================================================
-   3-COLUMN LAYOUT: Left sidebar + Main + Right blog sidebar
+  SIDE SPACE: Main content + Right Research Feed
    ============================================================ */
-
-.layout-wrap {
-  display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 250px;
-  gap: 1.2rem;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: var(--hdr) 1.5rem 3rem;
-  align-items: start;
+.layout-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 250px;
+  gap:1.2rem;
+  max-width:1500px;
+  margin:0 auto;
+  padding:var(--hdr) 1.5rem 3rem;
+  align-items:start;
 }
 
-/* Main no longer needs its own top padding or max-width */
-.layout-wrap > main {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-}
+.layout-wrap>main{max-width:none;margin:0;padding:0;min-width:0}
 
-/* Sidebar base */
-.side-rail {
-  position: sticky;
-  top: calc(var(--hdr) + 16px);
-  max-height: calc(100vh - var(--hdr) - 32px);
-  overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1rem;
-  box-shadow: var(--shadow);
+/* Sidebar */
+.side-rail{
+  position:sticky;
+  top:calc(var(--hdr) + 16px);
+  max-height:calc(100vh - var(--hdr) - 32px);
+  overflow-y:auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1rem;
+  box-shadow:var(--shadow);
 }
+.side-rail h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .6rem}
+.side-rail ul{list-style:none;margin:0;padding:0}
+.side-rail li{margin-bottom:.15rem}
+.side-rail a{display:block;padding:.35rem .55rem;border-radius:8px;font-size:.88rem;color:var(--text)}
+.side-rail a:hover{background:var(--border);text-decoration:none}
+.side-rail a.active-section{background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);font-weight:600}
 
-.side-rail h3 {
-  font-size: .78rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--muted);
-  margin: 0 0 .6rem;
-}
+/* Research Feed */
+.blog-item{padding:.6rem 0;border-bottom:1px dashed var(--border)}
+.blog-item:last-child{border-bottom:none}
+.blog-item a{display:block;font-weight:700;font-size:.9rem;color:var(--text)}
+.blog-item a:hover{color:var(--primary);text-decoration:none}
+.blog-date{font-size:.72rem;color:var(--accent);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.blog-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;font-size:.8rem;line-height:1.6;color:var(--muted);margin:.2rem 0 0}
+.blog-excerpt.expanded{display:block;overflow:visible}
+.read-more{background:none;border:none;padding:4px 0;color:var(--primary);font-weight:600;font-size:.85rem;cursor:pointer}
+.read-more:hover{text-decoration:underline}
 
-.side-rail ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Responsive */
+@media(max-width:1300px){
+  .layout-wrap{grid-template-columns:1fr}
+  .side-right{display:none}
 }
-
-.side-rail li { margin-bottom: .15rem; }
-
-.side-rail a {
-  display: block;
-  padding: .35rem .55rem;
-  border-radius: 8px;
-  font-size: .88rem;
-  color: var(--text);
+@media(max-width:900px){
+  .layout-wrap{padding:var(--hdr) 1rem 2rem}
 }
-
-.side-rail a:hover {
-  background: var(--border);
-  text-decoration: none;
-}
-
-.side-rail a.active-section {
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
-  color: var(--primary);
-  font-weight: 600;
-}
-
-/* Blog cards in right sidebar */
-.blog-item {
-  padding: .6rem 0;
-  border-bottom: 1px dashed var(--border);
-}
-.blog-item:last-child { border-bottom: none; }
-.blog-item a {
-  font-weight: 700;
-  font-size: .9rem;
-  color: var(--text);
-  display: block;
-}
-.blog-item a:hover { color: var(--primary); text-decoration: none; }
-.blog-date {
-  font-size: .72rem;
-  color: var(--accent);
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: .04em;
-}
-.blog-excerpt {
-  font-size: .8rem;
-  color: var(--muted);
-  margin: .2rem 0 0;
-}
-
-/* Responsive: stack / hide sidebars */
-@media (max-width: 1300px) {
-  .layout-wrap {
-    grid-template-columns: 190px minmax(0, 1fr);
-  }
-  .side-right { display: none; } /* or move below main if you prefer */
-}
-
-@media (max-width: 900px) {
-  .layout-wrap {
-    grid-template-columns: 1fr;
-    padding: var(--hdr) 1rem 2rem;
-  }
-  .side-left, .side-right {
-    position: static;
-    max-height: none;
-    order: 2; /* sidebars appear after main on mobile */
-  }
-  .layout-wrap > main { order: 1; }
-}
-
-/* Compact Research Feed with Read More */
-.blog-excerpt {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-  line-clamp: 4;
-  line-height: 1.6;
-}
-
-.blog-excerpt.expanded {
-  display: block;
-  overflow: visible;
-}
-
-.read-more {
-  background: none;
-  border: none;
-  padding: 4px 0;
-  color: var(--primary);
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.read-more:hover {
-  text-decoration: underline;
-}
-
