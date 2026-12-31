@@ -594,7 +594,7 @@ function initBg() {
       y: Math.random() * h,
       vx: (Math.random() - .5) * .25,
       vy: (Math.random() - .5) * .25,
-      r: Math.random() * 2 + 1.5,
+      r: Math.random() * 1.2 + 1.5,
       pulse: Math.random() * Math.PI * 2
     });
   }
