@@ -504,28 +504,196 @@ function sendChat() {
   setTimeout(() => chatAdd(best ? best.a : "I'm not sure about that — it isn't covered in the CV. You can email aftabal@uaeu.ac.ae.", 'bot'), 250);
 }
 
-/* ---------- light particle background (pauses when hidden / on small screens) ---------- */
+
+/* ---------- Enhanced particle background ---------- */
 function initBg() {
-  const c = $('#bg-canvas'), ctx = c.getContext('2d');
+  const c = $('#bg-canvas');
+  if (!c) return;
+
+  const ctx = c.getContext('2d');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let w, h, P = [];
-  const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-  size(); addEventListener('resize', debounce(size, 200));
-  for (let i = 0; i < 150; i++) P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
-  const frame = () => {
-    if (document.hidden || innerWidth < 900) { requestAnimationFrame(frame); return; }
+
+  let w, h;
+  let P = [];
+  let shootingStars = [];
+  let mouse = { x: -1000, y: -1000 };
+
+  const PARTICLE_COUNT = 150;
+  const CONNECTION_DISTANCE = 95;
+
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    c.width = w * dpr;
+    c.height = h * dpr;
+    c.style.width = w + 'px';
+    c.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  size();
+  addEventListener('resize', debounce(size, 200));
+
+  // Initialize particles
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    P.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - .5) * .25,
+      vy: (Math.random() - .5) * .25,
+      r: Math.random() * 2 + 1.5,
+      pulse: Math.random() * Math.PI * 2
+    });
+  }
+
+  // Mouse interaction
+  addEventListener('mousemove', e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  addEventListener('mouseout', e => {
+    if (!e.relatedTarget) {
+      mouse.x = -1000;
+      mouse.y = -1000;
+    }
+  });
+
+  // Shooting particles
+  function createShootingStar() {
+    shootingStars.push({
+      x: Math.random() * w,
+      y: Math.random() * h * .7,
+      vx: Math.random() * 3 + 2,
+      vy: Math.random() * 1.5 + .5,
+      life: 1
+    });
+  }
+
+  let lastStar = 0;
+
+  function frame(timestamp) {
+    requestAnimationFrame(frame);
+
+    if (document.hidden || innerWidth < 900 ||
+        document.body.classList.contains('low-power')) return;
+
     ctx.clearRect(0, 0, w, h);
+
     const dark = document.body.classList.contains('dark');
     const col = dark ? '165,180,252' : '15,118,110';
-    P.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; ctx.fillStyle = `rgba(${col},.50)`; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
-      const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d2 = dx * dx + dy * dy;
-      if (d2 < 9025) { ctx.strokeStyle = `rgba(${col},${(1 - Math.sqrt(d2) / 95) * .12})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
+
+    // Background gradient glow
+    const bg = ctx.createRadialGradient(
+      w * .5, h * .5, 0,
+      w * .5, h * .5, Math.max(w, h) * .7
+    );
+
+    bg.addColorStop(0, dark
+      ? 'rgba(99,102,241,.055)'
+      : 'rgba(20,184,166,.045)');
+
+    bg.addColorStop(1, 'rgba(0,0,0,0)');
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Animate particles
+    P.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.pulse += .025;
+
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      // Gentle mouse interaction
+      const dx = mouse.x - p.x;
+      const dy = mouse.y - p.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < 130 && dist > 0) {
+        p.x -= dx / dist * .15;
+        p.y -= dy / dist * .15;
+      }
+
+      // Glowing particle
+      const radius = p.r + Math.sin(p.pulse) * .4;
+
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = `rgba(${col},.5)`;
+      ctx.fillStyle = `rgba(${col},.50)`;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+    });
+
+    // Network connections
+    for (let i = 0; i < P.length; i++) {
+      for (let j = i + 1; j < P.length; j++) {
+        const dx = P[i].x - P[j].x;
+        const dy = P[i].y - P[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+
+        if (d < CONNECTION_DISTANCE) {
+          ctx.strokeStyle =
+            `rgba(${col},${(1 - d / CONNECTION_DISTANCE) * .15})`;
+
+          ctx.lineWidth = .7;
+          ctx.beginPath();
+          ctx.moveTo(P[i].x, P[i].y);
+          ctx.lineTo(P[j].x, P[j].y);
+          ctx.stroke();
+        }
+      }
     }
-    requestAnimationFrame(frame);
-  };
-  frame();
+
+    // Occasional shooting stars
+    if (timestamp - lastStar > 6000 + Math.random() * 5000) {
+      createShootingStar();
+      lastStar = timestamp;
+    }
+
+    shootingStars = shootingStars.filter(s => s.life > 0);
+
+    shootingStars.forEach(s => {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= .012;
+
+      ctx.strokeStyle = `rgba(${col},${s.life * .5})`;
+      ctx.lineWidth = 1.2;
+
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.vx * 8, s.y - s.vy * 8);
+      ctx.stroke();
+    });
+
+    // Mouse glow
+    if (mouse.x > 0 && mouse.x < w &&
+        mouse.y > 0 && mouse.y < h) {
+
+      const glow = ctx.createRadialGradient(
+        mouse.x, mouse.y, 0,
+        mouse.x, mouse.y, 150
+      );
+
+      glow.addColorStop(0, `rgba(${col},.07)`);
+      glow.addColorStop(1, `rgba(${col},0)`);
+
+      ctx.fillStyle = glow;
+      ctx.fillRect(mouse.x - 150, mouse.y - 150, 300, 300);
+    }
+  }
+
+  frame(0);
 }
+
 
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
