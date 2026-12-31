@@ -1,6 +1,5 @@
 /* ============================================================
    Dr. Aftab Alam — portfolio script
-   All content below comes from the CV. Edit DATA to update the site.
    ============================================================ */
 
 const CONFIG = {
@@ -520,15 +519,15 @@ function initBg() {
   size();
   addEventListener('resize', debounce(size, 200));
 
-  // Create 90 particles
-  for (let i = 0; i < 90; i++) {
-    P.push({
-      x: Math.random() * innerWidth,
-      y: Math.random() * innerHeight,
-      vx: (Math.random() - .5) * .25,
-      vy: (Math.random() - .5) * .25
-    });
-  }
+// Create 120 particles
+for (let i = 0; i < 120; i++) {
+  P.push({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    vx: (Math.random() - .5) * .25,
+    vy: (Math.random() - .5) * .25
+  });
+}
 
   const frame = () => {
     if (document.hidden || innerWidth < 900) {
@@ -548,11 +547,11 @@ function initBg() {
 
       if (p.x < 0 || p.x > w) p.vx *= -1;
       if (p.y < 0 || p.y > h) p.vy *= -1;
-
-      ctx.fillStyle = `rgba(${col},.45)`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
-      ctx.fill();
+       
+       ctx.fillStyle = `rgba(${col},.5)`;
+       ctx.beginPath();
+       ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+       ctx.fill();
     });
 
     // Draw connections between nearby nodes
@@ -563,17 +562,17 @@ function initBg() {
         const dy = P[i].y - P[j].y;
         const d2 = dx * dx + dy * dy;
 
-        if (d2 < 14400) {
-          const distance = Math.sqrt(d2);
-
-          ctx.strokeStyle =
-            `rgba(${col},${(1 - distance / 120) * .15})`;
+        if (d2 < 19600) {
+             const distance = Math.sqrt(d2);
+             
+           ctx.strokeStyle =
+                `rgba(${col},${(1 - distance / 140) * .15})`;
 
           ctx.beginPath();
           ctx.moveTo(P[i].x, P[i].y);
           ctx.lineTo(P[j].x, P[j].y);
           ctx.stroke();
-        }
+}
       }
     }
 
