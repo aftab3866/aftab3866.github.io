@@ -505,7 +505,7 @@ function sendChat() {
 }
 
 
-/* ---------- Enhanced particle background ---------- */
+/* ---------- Optimized interactive particle background ---------- */
 function initBg() {
   const c = $('#bg-canvas');
   if (!c) return;
@@ -513,30 +513,82 @@ function initBg() {
   const ctx = c.getContext('2d');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let w, h;
-  let P = [];
-  let shootingStars = [];
-  let mouse = { x: -1000, y: -1000 };
+  const LINK = 95;
+  const LINK2 = LINK * LINK;
 
-  const PARTICLE_COUNT = 150;
-  const CONNECTION_DISTANCE = 95;
+  const lowPower = document.body.classList.contains('low-power');
+  const COUNT = lowPower ? 40 : 120;
 
+  let w, h, P = [], stars = [];
+  let mouse = { x: -1e4, y: -1e4 };
+  let running = false, nextStar = 0;
+  let bgGrad = null, dotSprite = null;
+  let theme = 'light';
+  let lastMouseX = -1e4, lastMouseY = -1e4;
+
+  // Cached glowing particle sprite
+  const buildSprite = (col) => {
+    const s = document.createElement('canvas');
+    s.width = s.height = 32;
+
+    const g = s.getContext('2d');
+    const grad = g.createRadialGradient(16, 16, 1, 16, 16, 15);
+
+    grad.addColorStop(0, `rgba(${col},.65)`);
+    grad.addColorStop(.25, `rgba(${col},.30)`);
+    grad.addColorStop(1, `rgba(${col},0)`);
+
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 32, 32);
+
+    return s;
+  };
+
+  // Cached background gradient
+  const buildBg = (dark) => {
+    const g = ctx.createRadialGradient(
+      w * .5, h * .5, 0,
+      w * .5, h * .5, Math.max(w, h) * .7
+    );
+
+    g.addColorStop(0, dark
+      ? 'rgba(99,102,241,.055)'
+      : 'rgba(20,184,166,.045)');
+
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+
+    return g;
+  };
+
+  const getColor = (dark) =>
+    dark ? '165,180,252' : '15,118,110';
+
+  // Canvas sizing
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
+
     w = innerWidth;
     h = innerHeight;
+
     c.width = w * dpr;
     c.height = h * dpr;
     c.style.width = w + 'px';
     c.style.height = h + 'px';
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    bgGrad = buildBg(document.body.classList.contains('dark'));
+
+    P.forEach(p => {
+      p.x = Math.min(p.x, w);
+      p.y = Math.min(p.y, h);
+    });
   };
 
   size();
-  addEventListener('resize', debounce(size, 200));
 
   // Initialize particles
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
+  for (let i = 0; i < COUNT; i++) {
     P.push({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -547,59 +599,73 @@ function initBg() {
     });
   }
 
-  // Mouse interaction
-  addEventListener('mousemove', e => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
+  // Theme initialization
+  const updateTheme = () => {
+    const dark = document.body.classList.contains('dark');
+    const newTheme = dark ? 'dark' : 'light';
 
-  addEventListener('mouseout', e => {
+    if (theme === newTheme && dotSprite) return;
+
+    theme = newTheme;
+
+    const col = getColor(dark);
+
+    bgGrad = buildBg(dark);
+    dotSprite = buildSprite(col);
+  };
+
+  updateTheme();
+
+  // Mouse movement
+  const onMouseMove = e => {
+    const x = e.clientX;
+    const y = e.clientY;
+
+    if (Math.abs(x - lastMouseX) < 3 &&
+        Math.abs(y - lastMouseY) < 3) return;
+
+    mouse.x = lastMouseX = x;
+    mouse.y = lastMouseY = y;
+  };
+
+  const onMouseOut = e => {
     if (!e.relatedTarget) {
-      mouse.x = -1000;
-      mouse.y = -1000;
+      mouse.x = -1e4;
+      mouse.y = -1e4;
+      lastMouseX = lastMouseY = -1e4;
     }
-  });
+  };
 
   // Shooting particles
-  function createShootingStar() {
-    shootingStars.push({
+  const createStar = () => {
+    stars.push({
       x: Math.random() * w,
       y: Math.random() * h * .7,
       vx: Math.random() * 3 + 2,
       vy: Math.random() * 1.5 + .5,
       life: 1
     });
-  }
+  };
 
-  let lastStar = 0;
+  // Main animation
+  const frame = (ts) => {
+    if (!running) return;
 
-  function frame(timestamp) {
     requestAnimationFrame(frame);
 
     if (document.hidden || innerWidth < 900 ||
         document.body.classList.contains('low-power')) return;
 
+    const dark = theme === 'dark';
+    const col = getColor(dark);
+
     ctx.clearRect(0, 0, w, h);
 
-    const dark = document.body.classList.contains('dark');
-    const col = dark ? '165,180,252' : '15,118,110';
-
-    // Background gradient glow
-    const bg = ctx.createRadialGradient(
-      w * .5, h * .5, 0,
-      w * .5, h * .5, Math.max(w, h) * .7
-    );
-
-    bg.addColorStop(0, dark
-      ? 'rgba(99,102,241,.055)'
-      : 'rgba(20,184,166,.045)');
-
-    bg.addColorStop(1, 'rgba(0,0,0,0)');
-
-    ctx.fillStyle = bg;
+    // Background glow
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Animate particles
+    // Particles
     P.forEach(p => {
       p.x += p.vx;
       p.y += p.vy;
@@ -608,42 +674,51 @@ function initBg() {
       if (p.x < 0 || p.x > w) p.vx *= -1;
       if (p.y < 0 || p.y > h) p.vy *= -1;
 
-      // Gentle mouse interaction
+      // Mouse interaction
       const dx = mouse.x - p.x;
       const dy = mouse.y - p.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
+      const d2 = dx * dx + dy * dy;
 
-      if (dist < 130 && dist > 0) {
-        p.x -= dx / dist * .15;
-        p.y -= dy / dist * .15;
+      if (d2 < 130 * 130 && d2 > 0) {
+        const d = Math.sqrt(d2);
+        p.x -= dx / d * .15;
+        p.y -= dy / d * .15;
       }
 
-      // Glowing particle
-      const radius = p.r + Math.sin(p.pulse) * .4;
+      const r = p.r + Math.sin(p.pulse) * .4;
+      const s = r * 4;
 
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = `rgba(${col},.5)`;
-      ctx.fillStyle = `rgba(${col},.50)`;
+      // Reuse cached glow sprite
+      ctx.globalAlpha = .45;
+      ctx.drawImage(
+        dotSprite,
+        p.x - s,
+        p.y - s,
+        s * 2,
+        s * 2
+      );
+      ctx.globalAlpha = 1;
 
+      // Particle centre
+      ctx.fillStyle = `rgba(${col},.40)`;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, r * .55, 0, Math.PI * 2);
       ctx.fill();
-
-      ctx.shadowBlur = 0;
     });
 
     // Network connections
+    ctx.lineWidth = .7;
+
     for (let i = 0; i < P.length; i++) {
       for (let j = i + 1; j < P.length; j++) {
         const dx = P[i].x - P[j].x;
         const dy = P[i].y - P[j].y;
-        const d = Math.sqrt(dx * dx + dy * dy);
+        const d2 = dx * dx + dy * dy;
 
-        if (d < CONNECTION_DISTANCE) {
-          ctx.strokeStyle =
-            `rgba(${col},${(1 - d / CONNECTION_DISTANCE) * .15})`;
+        if (d2 < LINK2) {
+          const alpha = (1 - Math.sqrt(d2) / LINK) * .15;
 
-          ctx.lineWidth = .7;
+          ctx.strokeStyle = `rgba(${col},${alpha})`;
           ctx.beginPath();
           ctx.moveTo(P[i].x, P[i].y);
           ctx.lineTo(P[j].x, P[j].y);
@@ -652,15 +727,15 @@ function initBg() {
       }
     }
 
-    // Occasional shooting stars
-    if (timestamp - lastStar > 6000 + Math.random() * 5000) {
-      createShootingStar();
-      lastStar = timestamp;
+    // Shooting particles
+    if (ts > nextStar) {
+      createStar();
+      nextStar = ts + 6000 + Math.random() * 5000;
     }
 
-    shootingStars = shootingStars.filter(s => s.life > 0);
+    stars = stars.filter(s => s.life > 0);
 
-    shootingStars.forEach(s => {
+    stars.forEach(s => {
       s.x += s.vx;
       s.y += s.vy;
       s.life -= .012;
@@ -675,8 +750,8 @@ function initBg() {
     });
 
     // Mouse glow
-    if (mouse.x > 0 && mouse.x < w &&
-        mouse.y > 0 && mouse.y < h) {
+    if (mouse.x >= 0 && mouse.x < w &&
+        mouse.y >= 0 && mouse.y < h) {
 
       const glow = ctx.createRadialGradient(
         mouse.x, mouse.y, 0,
@@ -687,13 +762,57 @@ function initBg() {
       glow.addColorStop(1, `rgba(${col},0)`);
 
       ctx.fillStyle = glow;
-      ctx.fillRect(mouse.x - 150, mouse.y - 150, 300, 300);
+      ctx.fillRect(
+        mouse.x - 150,
+        mouse.y - 150,
+        300,
+        300
+      );
     }
-  }
+  };
 
-  frame(0);
+  // Animation controls
+  const start = () => {
+    if (running || document.hidden || innerWidth < 900 ||
+        document.body.classList.contains('low-power')) return;
+
+    running = true;
+    requestAnimationFrame(frame);
+  };
+
+  const stop = () => {
+    running = false;
+  };
+
+  // Visibility control
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  // Screen resizing
+  addEventListener('resize', debounce(() => {
+    size();
+
+    if (innerWidth < 900) stop();
+    else start();
+  }, 200));
+
+  // Mouse listeners
+  addEventListener('mousemove', onMouseMove, { passive: true });
+  addEventListener('mouseout', onMouseOut);
+
+  // Detect theme changes
+  const observer = new MutationObserver(updateTheme);
+
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['class']
+  });
+
+  // Start
+  start();
 }
-
 
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
