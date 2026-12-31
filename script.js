@@ -504,33 +504,82 @@ function sendChat() {
   setTimeout(() => chatAdd(best ? best.a : "I'm not sure about that — it isn't covered in the CV. You can email aftabal@uaeu.ac.ae.", 'bot'), 250);
 }
 
-/* ---------- light particle background (pauses when hidden / on small screens) ---------- */
+/* ---------- denser particle network background ---------- */
 function initBg() {
   const c = $('#bg-canvas'), ctx = c.getContext('2d');
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   let w, h, P = [];
-  const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-  size(); addEventListener('resize', debounce(size, 200));
-  for (let i = 0; i < 60; i++) P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+
+  const size = () => {
+    w = c.width = innerWidth;
+    h = c.height = innerHeight;
+  };
+
+  size();
+  addEventListener('resize', debounce(size, 200));
+
+  // Create 90 particles
+  for (let i = 0; i < 90; i++) {
+    P.push({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      vx: (Math.random() - .5) * .25,
+      vy: (Math.random() - .5) * .25
+    });
+  }
+
   const frame = () => {
-    if (document.hidden || innerWidth < 900) { requestAnimationFrame(frame); return; }
+    if (document.hidden || innerWidth < 900) {
+      requestAnimationFrame(frame);
+      return;
+    }
+
     ctx.clearRect(0, 0, w, h);
+
     const dark = document.body.classList.contains('dark');
     const col = dark ? '165,180,252' : '15,118,110';
-    P.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; ctx.fillStyle = `rgba(${col},.35)`; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 7); ctx.fill(); });
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
-      const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d2 = dx * dx + dy * dy;
-      if (d2 < 9025) { ctx.strokeStyle = `rgba(${col},${(1 - Math.sqrt(d2) / 95) * .12})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
+
+    // Draw larger nodes
+    P.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      ctx.fillStyle = `rgba(${col},.45)`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Draw connections between nearby nodes
+    for (let i = 0; i < P.length; i++) {
+      for (let j = i + 1; j < P.length; j++) {
+
+        const dx = P[i].x - P[j].x;
+        const dy = P[i].y - P[j].y;
+        const d2 = dx * dx + dy * dy;
+
+        if (d2 < 14400) {
+          const distance = Math.sqrt(d2);
+
+          ctx.strokeStyle =
+            `rgba(${col},${(1 - distance / 120) * .15})`;
+
+          ctx.beginPath();
+          ctx.moveTo(P[i].x, P[i].y);
+          ctx.lineTo(P[j].x, P[j].y);
+          ctx.stroke();
+        }
+      }
     }
+
     requestAnimationFrame(frame);
   };
+
   frame();
 }
-
-/* ---------- init ---------- */
-document.addEventListener('DOMContentLoaded', () => {
-  try { if (localStorage.getItem('theme') === 'dark') toggleTheme(); } catch { }
-  if ((navigator.hardwareConcurrency || 8) <= 4) document.body.classList.add('low-power');
-  renderStatic(); renderPubs(); renderRecent(); renderGallery(); initScroll(); initReveal(); runCounters(); initBg();
-});
 
