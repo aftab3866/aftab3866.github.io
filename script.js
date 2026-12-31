@@ -511,13 +511,13 @@ function initBg() {
   let w, h, P = [];
   const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
   size(); addEventListener('resize', debounce(size, 200));
-  for (let i = 0; i < 60; i++) P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+  for (let i = 0; i < 150; i++) P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
   const frame = () => {
     if (document.hidden || innerWidth < 900) { requestAnimationFrame(frame); return; }
     ctx.clearRect(0, 0, w, h);
     const dark = document.body.classList.contains('dark');
     const col = dark ? '165,180,252' : '15,118,110';
-    P.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; ctx.fillStyle = `rgba(${col},.35)`; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 7); ctx.fill(); });
+    P.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; ctx.fillStyle = `rgba(${col},.50)`; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
       const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d2 = dx * dx + dy * dy;
       if (d2 < 9025) { ctx.strokeStyle = `rgba(${col},${(1 - Math.sqrt(d2) / 95) * .12})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
